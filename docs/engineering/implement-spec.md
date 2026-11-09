@@ -4,6 +4,8 @@
 
 It reads the tickets as a **task graph**, not a list. Blocking edges decide what can start, so at any moment there is a **frontier** of tickets whose blockers have all landed, and every ticket on the frontier runs at once. That is the difference from working the tickets one by one. The graph's shape sets the pace, not the tickets' order on the tracker.
 
+The build will not match the spec exactly, so the run records where it doesn't. Each implementer writes a **drift** beside the spec for every place its ticket forced a decision the design never made, or contradicted one it did. Nothing is paused to resolve them. The run hands you the branch and a `drifts/` folder, and you decide afterwards what belongs back in the spec.
+
 ## When to reach for it
 
 You invoke this by typing `/implement-spec`, and the agent won't reach for it on its own.
@@ -20,6 +22,7 @@ You invoke this by typing `/implement-spec`, and the agent won't reach for it on
 - **An issue tracker.** The skill reads the tickets from, and resolves them on, the tracker [setup-matt-pocock-skills](https://aihero.dev/skills-setup-matt-pocock-skills) configured. If none has been configured, it stops and tells you to run that first rather than guessing.
 - **Tickets with blocking edges**, as [to-tickets](https://aihero.dev/skills-to-tickets) writes them. Without edges the graph is flat and every ticket starts at once.
 - **A [harness](https://www.aihero.dev/ai-coding-dictionary/harness) that runs subagents in the background and gives each one a git worktree.** The skill exists to run tickets at the same time, so on a harness that runs subagents one at a time, it is only a slower `implement`.
+- **A spec with somewhere to sit.** The drifts live in a `drifts/` folder beside the spec file. A spec that exists only as a tracker issue has no file to sit beside, so they go under `.scratch/<feature-slug>/drifts/`, with the slug taken from the spec's title.
 
 ## The integration branch
 
@@ -32,6 +35,16 @@ Everything lands on one branch. Each implementer:
 The tracker decides whether a pull request exists at all. If your tracker closes work through PRs, or you ask for one, the skill opens a draft PR after the first merge and marks it ready at the end. Otherwise the run stops on the integration branch with every ticket resolved the way your tracker closes work, which works fully offline against a local markdown tracker.
 
 Implementers talk to the orchestrator through [context pointers](https://www.aihero.dev/ai-coding-dictionary/context-pointer) (the spec, the ticket, shared exploration notes, earlier commits) rather than pasted summaries. This keeps each subagent's prompt small and leaves room in the orchestrator's window for the graph.
+
+## Drifts
+
+A **drift** is a place where the build departs from the design. A **deviation** is where the spec decided one thing and the code does another. A **gap** is where the spec never decided and the code had to. The test for both is surprise: if a reader of the spec would be surprised by the code, it is a drift.
+
+Each drift is one markdown file under `drifts/`, beside the spec, named after the ticket that produced it. A spec that lives only on a tracker has no file to sit beside, so the drifts go under `.scratch/<feature-slug>/drifts/`, with the slug taken from the spec's title. The fields record the kind, the design decision departed from (or the silence), what the code does, why, and what it affects. One file per drift is what lets parallel implementers record at the same time without ever sharing a file.
+
+Every drift starts at `Status: open`, `Decision: pending`. A later review pass moves the status: `accepted` when the design absorbs the drift and the spec is updated to match, `rejected` when the code is reworked to match the spec, with the call and its reason in `Decision`.
+
+Drifts are notes to the spec's owner, not defects. The run records them, leaves them uncommitted, and does not undo them at code review: a finding the drifts already record is the drift, not a bug to fix.
 
 ## Common questions
 
@@ -67,6 +80,10 @@ No. People ask because the skills now reach into implementation: "is Sandcastle 
 
 A worktree holds only what git tracks. Tests that read gitignored fixtures, local databases, or credentials can silently skip there. For a ticket whose verification depends on untracked material, tell the orchestrator to run it in the main checkout instead.
 
+**What do I do with the drift files?**
+
+Read them before the diff: they name where the spec was stale or wrong, which is context the diff can't give you. Each one becomes a spec update, a rework, or a decision you leave as it is. Fold the first kind back into the spec soon. The spec is the durable artifact, and the drift file dies with the run. A run that records no drifts is a fair outcome, not a missed step. Each file starts at `Status: open` with `Decision: pending`, and stays that way until a review pass decides it.
+
 ## It's working if
 
 - Several implementers are running at once whenever the graph allows, not one after another.
@@ -74,6 +91,8 @@ A worktree holds only what git tracks. Tests that read gitignored fixtures, loca
 - Every ticket's trace shows `tdd` running, with a failing test before the code.
 - Merges into the integration branch are fast-forwards, not conflict resolutions.
 - The run ends on one branch with every ticket resolved, and a PR only if your tracker wanted one.
+- A `drifts/` folder sits beside the spec at the end, one file per departure, each named after its ticket and starting at `Status: open`.
+- The run points you at the drifts folder, and the review loop left recorded departures alone.
 
 ## Where it fits
 
