@@ -38,7 +38,7 @@ Communication to and from subagents should be sparse. Communicate primarily thro
 
 7. Once all tickets are complete, call the Skill tool with `code-review` on the integration branch. Fix all issues raised by the code review in a single **implementer subagent**, except findings a drift already records: a recorded departure is the spec's to absorb, not the run's to undo.
 
-8. If a draft PR exists, mark it ready for review. Otherwise, resolve each ticket the way the issue tracker closes work, and report the integration branch. Either way, point the user at the drifts folder.
+8. If a draft PR exists, mark it ready for review. Otherwise, resolve each ticket the way the issue tracker closes work, and report the integration branch. Either way, point the user at the drifts folder. When the run recorded drifts, tell the user to run `/drift-review` to decide them.
 
 9. Clean up all **implementer subagent** worktrees.
 

@@ -1,0 +1,5 @@
+interface:
+  display_name: "Drift Review"
+  short_description: "Decide the drifts an implement-spec run left"
+policy:
+  allow_implicit_invocation: false

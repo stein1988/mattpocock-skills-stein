@@ -12,6 +12,9 @@ _Avoid_: backlog manager, backlog backend, issue host
 A single tracked unit of work inside an **Issue tracker**: a bug, task, spec, or slice produced by `to-tickets`.
 _Avoid_: ticket (use only when quoting external systems that call them tickets, or for a **Decision ticket**, see below)
 
+**Drift**:
+A recorded departure of a build from its spec, either a **deviation** (the spec decided one thing and the code does another) or a **gap** (the spec never decided and the code had to). `implement-spec` writes one file per drift beside the spec, and `drift-review` decides each one accepted or rejected.
+
 **Decision ticket**:
 A `wayfinder` unit: a child **Issue** of a `wayfinder:map` holding a *question* whose resolution is a decision, not a slice of a build to execute. The **decision** qualifier is what keeps it distinct from an implementation ticket; `wayfinder` introduces the term, then uses "ticket".
 

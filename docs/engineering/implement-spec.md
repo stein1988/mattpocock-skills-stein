@@ -82,7 +82,7 @@ A worktree holds only what git tracks. Tests that read gitignored fixtures, loca
 
 **What do I do with the drift files?**
 
-Read them before the diff: they name where the spec was stale or wrong, which is context the diff can't give you. Each one becomes a spec update, a rework, or a decision you leave as it is. Fold the first kind back into the spec soon. The spec is the durable artifact, and the drift file dies with the run. A run that records no drifts is a fair outcome, not a missed step. Each file starts at `Status: open` with `Decision: pending`, and stays that way until a review pass decides it.
+Read them before the diff: they name where the spec was stale or wrong, which is context the diff can't give you. Then run [drift-review](https://aihero.dev/skills-drift-review), which grills the open drifts with you and folds the accepted ones back into the spec. Each file starts at `Status: open` with `Decision: pending`, and stays that way until that review decides it. A run that records no drifts is a fair outcome, not a missed step. The spec is the durable artifact; a drift file is only the note that it moved.
 
 ## It's working if
 
@@ -102,4 +102,4 @@ Read them before the diff: they name where the spec was stale or wrong, which is
 grill-with-docs → to-spec → to-tickets → implement-spec → retro
 ```
 
-Its neighbours are [to-tickets](https://aihero.dev/skills-to-tickets), which declares the blocking edges it reads as a task graph, and [code-review](https://aihero.dev/skills-code-review), which it runs over the integration branch before closing out. [ask-matt](https://aihero.dev/skills-ask-matt) is the router over the whole set when you are not sure which flow you are in.
+Its neighbours are [to-tickets](https://aihero.dev/skills-to-tickets), which declares the blocking edges it reads as a task graph, [code-review](https://aihero.dev/skills-code-review), which it runs over the integration branch before closing out, and [drift-review](https://aihero.dev/skills-drift-review), which decides the drifts it leaves beside the spec. [ask-matt](https://aihero.dev/skills-ask-matt) is the router over the whole set when you are not sure which flow you are in.
