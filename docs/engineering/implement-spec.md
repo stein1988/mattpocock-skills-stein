@@ -4,7 +4,7 @@
 
 It reads the tickets as a **task graph**, not a list. Blocking edges decide what can start, so at any moment there is a **frontier** of tickets whose blockers have all landed, and every ticket on the frontier runs at once. That is the difference from working the tickets one by one. The graph's shape sets the pace, not the tickets' order on the tracker.
 
-The build will not match the spec exactly, so the run records where it doesn't. Each implementer writes a **drift** beside the spec for every place its ticket forced a decision the design never made, or contradicted one it did. Nothing is paused to resolve them. The run hands you the branch and a `drifts/` folder, and you decide afterwards what belongs back in the spec.
+The build will not match the spec exactly, so the run records where it doesn't. Each implementer pulls in [drift-recording](https://aihero.dev/skills-drift-recording) for the vocabulary and writes one **drift** beside the spec for every place its ticket forced a decision the design never made, or contradicted one it did. The orchestrator resolves the `drifts/` location once and passes the absolute path down, so parallel implementers write into one folder without ever sharing a file. Nothing is paused to resolve them. The run hands you the branch and the drifts folder, and you decide afterwards what belongs back in the spec.
 
 ## When to reach for it
 
@@ -38,9 +38,9 @@ Implementers talk to the orchestrator through [context pointers](https://www.aih
 
 ## Drifts
 
-A **drift** is a place where the build departs from the design. A **deviation** is where the spec decided one thing and the code does another. A **gap** is where the spec never decided and the code had to. The test for both is surprise: if a reader of the spec would be surprised by the code, it is a drift.
+The vocabulary and the file format belong to [drift-recording](https://aihero.dev/skills-drift-recording). It defines what counts as a drift (a **deviation**, where the spec decided one thing and the code does another, or a **gap**, where the spec never decided and the code had to, tested by whether a reader of the spec would be surprised), the fields a file carries, and where the files go. The orchestrator resolves the `drifts/` directory once at the start and passes its absolute path to every implementer. Each implementer calls that skill for the format and writes one file per drift, named after its ticket.
 
-Each drift is one markdown file under `drifts/`, beside the spec, named after the ticket that produced it. A spec that lives only on a tracker has no file to sit beside, so the drifts go under `.scratch/<feature-slug>/drifts/`, with the slug taken from the spec's title. The fields record the kind, the design decision departed from (or the silence), what the code does, why, and what it affects. One file per drift is what lets parallel implementers record at the same time without ever sharing a file.
+The folder sits beside the spec file: `drifts/` next to it. A spec that lives only on a tracker has no file to sit beside, so the folder is `.scratch/<feature-slug>/drifts/`, with the slug taken from the spec's title. One file per drift is what lets parallel implementers record at the same time without ever sharing a file.
 
 Every drift starts at `Status: open`, `Decision: pending`. A later review pass moves the status: `accepted` when the design absorbs the drift and the spec is updated to match, `rejected` when the code is reworked to match the spec, with the call and its reason in `Decision`.
 
@@ -82,7 +82,7 @@ A worktree holds only what git tracks. Tests that read gitignored fixtures, loca
 
 **What do I do with the drift files?**
 
-Read them before the diff: they name where the spec was stale or wrong, which is context the diff can't give you. Then run [drift-review](https://aihero.dev/skills-drift-review), which grills the open drifts with you and folds the accepted ones back into the spec. Each file starts at `Status: open` with `Decision: pending`, and stays that way until that review decides it. A run that records no drifts is a fair outcome, not a missed step. The spec is the durable artifact; a drift file is only the note that it moved.
+Read them before the diff: they name where the spec was stale or wrong, which is context the diff can't give you. Each file follows the format [drift-recording](https://aihero.dev/skills-drift-recording) sets out: the kind, the design decision departed from or its silence, what the code does, why, and what it affects. Then run [drift-review](https://aihero.dev/skills-drift-review), which grills the open drifts with you and folds the accepted ones back into the spec. Each file starts at `Status: open` with `Decision: pending`, and stays that way until that review decides it. A run that records no drifts is a fair outcome, not a missed step. The spec is the durable artifact; a drift file is only the note that it moved.
 
 ## It's working if
 
@@ -102,4 +102,4 @@ Read them before the diff: they name where the spec was stale or wrong, which is
 grill-with-docs → to-spec → to-tickets → implement-spec → retro
 ```
 
-Its neighbours are [to-tickets](https://aihero.dev/skills-to-tickets), which declares the blocking edges it reads as a task graph, [code-review](https://aihero.dev/skills-code-review), which it runs over the integration branch before closing out, and [drift-review](https://aihero.dev/skills-drift-review), which decides the drifts it leaves beside the spec. [ask-matt](https://aihero.dev/skills-ask-matt) is the router over the whole set when you are not sure which flow you are in.
+Its neighbours are [to-tickets](https://aihero.dev/skills-to-tickets), which declares the blocking edges it reads as a task graph; [code-review](https://aihero.dev/skills-code-review), which it runs over the integration branch before closing out; [drift-recording](https://aihero.dev/skills-drift-recording), which owns the record format its implementers write; and [drift-review](https://aihero.dev/skills-drift-review), which decides the drifts it leaves beside the spec. [ask-matt](https://aihero.dev/skills-ask-matt) is the router over the whole set when you are not sure which flow you are in.

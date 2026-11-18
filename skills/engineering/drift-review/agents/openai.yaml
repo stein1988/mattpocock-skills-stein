@@ -1,5 +1,5 @@
 interface:
   display_name: "Drift Review"
-  short_description: "Decide the drifts an implement-spec run left"
+  short_description: "Decide the drifts a build left beside its spec or ticket"
 policy:
   allow_implicit_invocation: false

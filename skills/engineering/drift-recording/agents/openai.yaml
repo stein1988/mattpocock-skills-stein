@@ -1,0 +1,3 @@
+interface:
+  display_name: "Drift Recording"
+  short_description: "Record the places a build departs from its spec"

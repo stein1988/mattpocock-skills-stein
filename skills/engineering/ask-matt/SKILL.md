@@ -29,7 +29,7 @@ The route most work travels. You have an idea and want it built.
 
    Either way, the code gets built by driving **`/tdd`** (one red-green slice at a time) and closes out with **`/code-review`**, a two-axis review (Standards + Spec) of the diff. `/implement` runs both per ticket; `/implement-spec`'s implementers each drive `/tdd`, and it runs one `/code-review` over the integration branch. Reach for **`/tdd`** on its own when you just want to build a concrete behaviour test-first without a full spec, and **`/code-review`** on its own whenever you want to review a branch or PR against a fixed point.
 
-   A run of **`/implement-spec`** also leaves **drifts** beside the spec, one file per place where the build departed from the design. **`/drift-review`** decides them: it grills each open drift with you, then folds the accepted decisions back into the spec and hands the rejected ones back as rework.
+   A run of **`/implement`** or **`/implement-spec`** also leaves **drifts** beside the spec, one file per place where the build departed from the design, recorded the way **`/drift-recording`** sets out. **`/drift-review`** decides them: it grills each open drift with you, then folds the accepted decisions back into the spec and hands the rejected ones back as rework.
 
    When the work goes up as a pull request, **`/pr`** shapes the body: the smallest visual that shows the change, before/after evidence that it works, and a one-way or two-way door call. It's model-invoked, so the agent reaches for it whenever it writes a PR.
 
@@ -63,10 +63,11 @@ Not feature work, just upkeep.
 
 ## Vocabulary underneath
 
-Two model-invoked references that run *beneath* the other skills, each the single source of truth for its vocabulary. Reach for them directly when the **words**, not the process, are the problem; or let the skills above pull them in.
+Three model-invoked references that run *beneath* the other skills, each the single source of truth for its vocabulary. Reach for them directly when the **words**, not the process, are the problem; or let the skills above pull them in.
 
 - **`/domain-modeling`**: sharpen the project's *domain* language: challenge a fuzzy term, resolve an overloaded word ("account" doing three jobs), record a hard-to-reverse decision as an ADR. It's the active discipline `/grill-with-docs` drives to keep `GLOSSARY.md` a clean glossary.
 - **`/codebase-design`** is the deep-module vocabulary (module, interface, depth, seam, adapter, leverage, locality) for designing a module's *shape*: a lot of behaviour behind a small interface at a clean seam. `/tdd` and `/improve-codebase-architecture` both speak it.
+- **`/drift-recording`** is the vocabulary for a build's departures from its spec: what counts as a **drift** (a **deviation** or a **gap**), why one is recorded and never resolved, where its file goes, and the template. `/implement` and `/implement-spec` both pull it in while they build.
 
 ## Phase boundaries
 

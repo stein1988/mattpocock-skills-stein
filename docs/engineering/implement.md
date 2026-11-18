@@ -1,8 +1,8 @@
 ## What it does
 
-`implement` builds work that has already been decided. You point it at a [ticket](https://www.aihero.dev/ai-coding-dictionary/ticket), a [spec](https://www.aihero.dev/ai-coding-dictionary/spec), or the plan you just agreed in the conversation, and it writes the code, drives [tdd](https://aihero.dev/skills-tdd) at the seams, typechecks as it goes, runs [code-review](https://aihero.dev/skills-code-review) at the end, and commits to the current branch.
+`implement` builds work that has already been decided. You point it at a [ticket](https://www.aihero.dev/ai-coding-dictionary/ticket), a [spec](https://www.aihero.dev/ai-coding-dictionary/spec), or the plan you just agreed in the conversation, and it writes the code, drives [tdd](https://aihero.dev/skills-tdd) at the seams, typechecks as it goes, runs [code-review](https://aihero.dev/skills-code-review) at the end, and commits to the current branch. When the work came from a written spec or ticket, it also records every place the build departs from that design as a **drift** beside the spec, in the vocabulary of [drift-recording](https://aihero.dev/skills-drift-recording).
 
-It never reopens the plan. There is no interview, no clarifying round, no proposal of a different approach. Whatever was settled upstream is the input, and the skill's whole job is to turn that into a commit. That is what separates it from typing "build this" at a fresh [agent](https://www.aihero.dev/ai-coding-dictionary/agent), which often redesigns the work while it builds it.
+It never reopens the plan. There is no interview, no clarifying round, no proposal of a different approach. Whatever was settled upstream is the input, and the skill's whole job is to turn that into a commit. A drift it records is not a reopened decision: the departure is written down and left alone, for [drift-review](https://aihero.dev/skills-drift-review) to decide later. That is what separates it from typing "build this" at a fresh [agent](https://www.aihero.dev/ai-coding-dictionary/agent), which often redesigns the work while it builds it.
 
 ## When to reach for it
 
@@ -26,17 +26,20 @@ The same-session case is worth naming because the skill's own first line doesn't
 
 `implement` commits to the branch you are on. It does not create one, and it does not ask. Check you are on the branch you want the work on before you start.
 
+Recording drifts needs a written design: a spec or a ticket. The files go in `drifts/` beside a spec file, or under `.scratch/<feature-slug>/drifts/` when the spec lives on a tracker. A plan that exists only in the conversation has no written design, so the run records no drifts.
+
 If the tickets came from [to-tickets](https://aihero.dev/skills-to-tickets), [setup-matt-pocock-skills](https://aihero.dev/skills-setup-matt-pocock-skills) configured the tracker they live on. `code-review` reads the same configuration to find the originating spec at close-out.
 
 ## What one run does
 
-A run has five steps, in order:
+A run has six steps, in order:
 
-1. Read the ticket or spec and work out the seams.
-2. Drive [tdd](https://aihero.dev/skills-tdd) at the pre-agreed seams, one red-green slice at a time.
+1. Read the ticket or spec, work out the seams, and resolve the drifts folder when the design is written down.
+2. Drive [tdd](https://aihero.dev/skills-tdd) at the pre-agreed seams, one red-green slice at a time, recording each departure from a written design as a drift.
 3. Typecheck often, run single test files as it goes.
 4. Run the full test suite once, at the end.
-5. Run [code-review](https://aihero.dev/skills-code-review), then commit to the current branch.
+5. Run [code-review](https://aihero.dev/skills-code-review).
+6. Commit to the current branch with the drift files left out, then report the drifts folder and tell you to run `/drift-review` when any are still open.
 
 One run covers one ticket. The tickets [to-tickets](https://aihero.dev/skills-to-tickets) produces are tracer-bullet vertical slices sized to fit a single fresh [context window](https://www.aihero.dev/ai-coding-dictionary/context-window), so the intended rhythm is: clear context, implement one ticket, commit, clear again. Each ticket is self-contained, so you can discard the previous ticket's context.
 
@@ -74,6 +77,14 @@ Probably not. The ticket is more likely too big. A run does codebase exploration
 
 The agent resolved `#2` against another numbered list in context, such as a todo file or checklist, rather than the configured tracker. `implement` now fetches a passed reference from the issue tracker and states its title before starting, and asks when the reference is ambiguous. Check that title matches the ticket you meant; passing the issue URL or `owner/repo#2` removes the ambiguity entirely.
 
+**Where do the drifts go?**
+
+In a `drifts/` folder beside the spec: one file per departure, named after the ticket that produced it, starting at `Status: open`. When the spec lives on a tracker and has no file to sit beside, the folder goes under `.scratch/<feature-slug>/drifts/`. The run names the folder when it finishes and leaves the files uncommitted, because they are notes to the spec's owner rather than work on the branch. The format is [drift-recording](https://aihero.dev/skills-drift-recording)'s.
+
+**I implemented from a conversation and got no drift files.**
+
+Correct. A drift is a departure from a written design, so a plan that exists only in the thread has nothing to drift from. If you want the departures recorded, write the plan down first, with [to-spec](https://aihero.dev/skills-to-spec) in the full flow, or point the run at an existing spec or ticket.
+
 ## It's working if
 
 - The session opens by reading the ticket or spec and restating what it will build, rather than asking you what to build.
@@ -81,6 +92,8 @@ The agent resolved `#2` against another numbered list in context, such as a todo
 - Typechecks and single test files run repeatedly during the run, and the full suite runs once near the end.
 - The run reaches a commit on your current branch without you prompting it to carry on.
 - The diff is one ticket's worth of change: a vertical slice through every layer, not several tickets swept together.
+- A `drifts/` folder sits beside the spec (or under `.scratch/...`), one file per departure, each starting at `Status: open`.
+- The drift files are not in the commit, and the run points you at the folder and tells you to run `/drift-review` when any are open.
 
 ## Where it fits
 
@@ -90,7 +103,7 @@ The agent resolved `#2` against another numbered list in context, such as a todo
 grill-with-docs → to-spec → to-tickets → implement → code-review → retro
 ```
 
-Its neighbours are [to-tickets](https://aihero.dev/skills-to-tickets), which produces the tickets it consumes and declares the blocking edges that decide their order; [tdd](https://aihero.dev/skills-tdd), which it drives internally at each seam; and [code-review](https://aihero.dev/skills-code-review), which it runs before committing. It sits downstream of the planning skills and trusts them. It does not re-validate the shape of what it was handed, so a badly-structured map or a horizontally-layered ticket gets built as written.
+Its neighbours are [to-tickets](https://aihero.dev/skills-to-tickets), which produces the tickets it consumes and declares the blocking edges that decide their order; [tdd](https://aihero.dev/skills-tdd), which it drives internally at each seam; [code-review](https://aihero.dev/skills-code-review), which it runs before committing; and the drift pair, [drift-recording](https://aihero.dev/skills-drift-recording), which owns what counts as a departure and where its file goes, and [drift-review](https://aihero.dev/skills-drift-review), which decides the open drifts once the run ends. It sits downstream of the planning skills and trusts them. It does not re-validate the shape of what it was handed, so a badly-structured map or a horizontally-layered ticket gets built as written.
 
 That trust is why [wayfinder](https://aihero.dev/skills-wayfinder) merges onto the chain at [to-spec](https://aihero.dev/skills-to-spec) rather than looping its map straight into `implement`. Go straight to `implement` from a map only when the effort turned out small.
 
