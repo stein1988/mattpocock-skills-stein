@@ -1,0 +1,3 @@
+interface:
+  display_name: "Drift Recording"
+  short_description: "Discover and record drifts after a build"

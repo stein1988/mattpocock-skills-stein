@@ -79,6 +79,10 @@ Do NOT close or modify any parent issue.
 - [ ] Acceptance criterion 1
 - [ ] Acceptance criterion 2
 
+## Implementation decisions
+
+Record each choice the design did not specify while building this ticket. One line per decision: the choice, why it was needed, and where it shows in the code. Leave this section empty when the build followed the design.
+
 </local-ticket-template>
 
 <issue-template>
@@ -95,6 +99,10 @@ The end-to-end behaviour this ticket makes work, from the user's perspective, no
 
 - [ ] Criterion 1
 - [ ] Criterion 2
+
+## Implementation decisions
+
+Record each choice the design did not specify while building this ticket. One line per decision: the choice, why it was needed, and where it shows in the code. Leave this section empty when the build followed the design.
 
 ## Blocked by
 

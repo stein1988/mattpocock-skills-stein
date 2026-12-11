@@ -1,0 +1,5 @@
+interface:
+  display_name: "Drift Review"
+  short_description: "Find, decide and fold drifts after a build"
+policy:
+  allow_implicit_invocation: false
