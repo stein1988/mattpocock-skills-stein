@@ -8,7 +8,7 @@ Review a finished implementation against the written design it was meant to foll
 
 ## The three findings
 
-A finding is one contract-level difference between the design and the build. Internal details such as private helpers, log wording and formatting are not findings.
+A finding is one contract-level difference between the design and the build. Contract-level includes observable behaviour, interfaces, data shapes, defaults, ordering, boundaries, performance limits, failure and error handling, permissions, audit, logging, health and metric fields that a requirement names, configuration keys, build and release facts that a requirement names, test and acceptance seams, and cross-repository, database or toolchain integration that a requirement names. Private helpers, log wording, formatting and other unobservable internals are not findings.
 
 - An **omission** is a behaviour the design or a ticket required and the code does not have.
 - A **deviation** is a behaviour the design required one way and the code does another.
@@ -19,6 +19,7 @@ Classify each finding as exactly one of the three, in this order: omission, devi
 ## Inputs
 
 - **The design.** The design doc owns technical decisions, the spec owns scope and acceptance, and the tickets own each unit's scope. A finding's `Design` field cites the section or acceptance criterion that owns the statement, or records that the design does not cover it.
+- **Cited documents and plans.** The design also includes any document the design doc, the spec or a ticket cites for a point: an ADR, a coding standard, a contract, an implementation plan or a decision log kept with the feature. Read the cited document before judging that point. When a requirement says "follow the project convention" or names one, that convention is part of the design.
 - **The build.** The diff in each repository the implementation touched, from its base commit to the commit under review, plus the code and tests the diff names.
 - **The reason.** Tickets do not carry an implementation-decisions section. Derive why the code did what it did from the code, the tests and the commit messages, and write "unknown" when they do not settle it. Never invent a reason.
 
@@ -32,20 +33,46 @@ The design doc, the spec and the tickets sometimes disagree, and the design doc 
 
 ## Discovery
 
-Work the design as a checklist, not as background reading.
+Discovery is a coverage exercise, not a reading exercise. Build three ledgers before writing any finding, and leave no row blank.
 
-1. List the design's contract-level statements: observable behaviour, interfaces, data shapes, defaults, error handling, ordering, boundaries and performance limits.
-2. For each statement, find the code and tests that implement it. If it is absent, candidate omission. If it is implemented another way, candidate deviation.
-3. Read the diff for contract-level behaviour the code adds that no statement covers: candidate addition.
-4. Verify every candidate against the code and tests. Evidence points to a file and line, or to a test, never to a commit message or a recollection.
-5. Drop internal details and drop anything already recorded in the review files.
-6. Write the remaining findings to the review files.
+1. **Statements.** Number every normative statement in the written design: the design doc, the spec, the tickets, the documents they cite, and any implementation plan or decision log kept with the feature. A row records the source, the statement, and the behaviour it owns. A table of keys, fields or endpoints contributes one row per item the requirement names, not one row for the whole table.
+2. **Acceptance.** One row per ticket acceptance criterion and per "What to build" clause.
+3. **Diff.** One row per hunk that changes observable behaviour, a contract or an operation. For a refactor, add one row per behaviour that was removed, merged, renamed or replaced. A file row may carry the verdict only for files with no such hunk, such as tests, package metadata or formatting.
 
-When the design and the diff are large, discovery can run in a fresh subagent. Give it the paths and the rules above, and have it write the files and return the inventory.
+Give every row a verdict: implemented as written, implemented differently, missing, design-silent choice, or no contract-level difference. Cite the code, test or document that settles it. A row without a verdict is unfinished: name it in the report and do not drop it.
+
+Two verdicts need extra care:
+
+- **Implemented as written** is not a pass by itself. For each such row, name the contract-level degrees the statement leaves open: a default, a limit, an error code, a persisted state, an ordering or precedence, the scope or caller, a configuration key, a fallback, an audit field or a log field. Where the code fixes one of them, record that choice as its own design-silent row; do not let the statement hide it.
+- **A source conflict is not a verdict.** Report the conflict, then still classify the build against the source that owns the point, as the Conflicting sources section says.
+
+A diff hunk no statement covers is a design-silent choice even when it looks like an internal mechanism. Record the specific choice, with evidence, and drop it only if it is not contract-level.
+
+Walk the contract surface a row touches, not only the feature's own code:
+
+- endpoints, interfaces and contracts;
+- data shapes, defaults, indexes and migrations;
+- state machines, ordering and concurrency;
+- error codes, failure paths and fallbacks;
+- permissions and caller identity;
+- audit, logging, health and metrics fields a requirement names;
+- configuration keys and their failure rules;
+- build and release coordinates, versions and conventions a requirement names;
+- tests and acceptance seams the design names;
+- cross-module and cross-repository wiring;
+- database dialects, toolchain renderers and third-party integration points.
+
+Record a finding for every contract-level difference the ledgers expose. A contract-level choice no statement covers is an addition even when it looks minor. When a requirement names another repository, base library, toolchain or application, open that place instead of judging from the feature's code alone.
+
+For every candidate, verify against the code and tests. Evidence points to a file and line, or to a test, never to a commit message or a recollection. Drop internal details and drop anything already recorded in the review files, then write the remaining findings to the review files.
+
+When the design and the diff are large, split discovery across fresh subagents by design section or ticket. Give every subagent the same ledgers and have it return its rows and verdicts. Merge the ledgers before writing findings, and report any row no subagent covered.
 
 ## The review files
 
 Write `.scratch/<feature>/review/omissions.md`, `deviations.md` and `additions.md`, one file per kind, and leave them uncommitted. Write all three files even when a kind has no findings, with its table empty. Write the titles and evidence in the language of the design.
+
+The ledgers are working state, not review files. Report their row counts and verdicts in the inventory; do not write them into the review files.
 
 Each file opens with a table of its entries, then one section per entry:
 
@@ -96,3 +123,4 @@ Read the existing review files first. Re-check every `applied` finding against t
 - Never change `implement` or `implement-spec`, and never require the implementation to record anything while it builds.
 - Never record an internal implementation detail.
 - Never invent a reason the code and the history do not support.
+- Never leave a ledger row without a verdict, and never drop a candidate because it looks minor.

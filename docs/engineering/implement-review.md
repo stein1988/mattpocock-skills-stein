@@ -4,6 +4,8 @@
 
 It is a review, not a repair. It writes the decisions back to the design doc and spec, and leaves the code alone: findings decided `update-code` stay in the review files as a rework list. It never asks `implement` or `implement-spec` to record anything, so the build flow stays exactly as it was.
 
+Discovery walks a ledger of every design statement, every acceptance criterion and every behavioural change in the diff. A row with no verdict is reported before any finding is written, so an unchecked area cannot pass for a clean one. A statement marked implemented still has to name the contract-level choices the statement left open, and a diff hunk no statement covers becomes a design-silent finding rather than being folded into a file-level pass.
+
 ## When to reach for it
 
 You invoke this by typing `/implement-review`, and the agent won't reach for it on its own. Reach for it after an `/implement` or `/implement-spec` run has finished, when you want to know what the build left out, did differently, or invented.
