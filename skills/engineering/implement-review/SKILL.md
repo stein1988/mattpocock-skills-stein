@@ -78,9 +78,9 @@ Each file opens with a table of its entries, then one section per entry:
 
 | ID | Title | Status | Decision |
 | --- | --- | --- | --- |
-| O-01 | ... | open | |
+| M-01 | ... | open | |
 
-### O-01 Title
+### M-01 Title
 
 - **Kind:** omission
 - **Design:** the section or acceptance criterion that owns the statement
@@ -91,7 +91,7 @@ Each file opens with a table of its entries, then one section per entry:
 - **Status:** open
 - **Applied:**
 
-IDs carry the kind's initial: `O-` for omission, `D-` for deviation, `A-` for addition.
+IDs carry the kind's prefix: `M-` for omission, `D-` for deviation, `A-` for addition.
 
 `Decision` is `update-design`, `update-code` or `defer`. `Status` is `open`, `decided`, `applied` or `deferred`. `applied` requires evidence in `Applied`: the design section changed, the commit, or the test. A finding with no decision stays open and is named in the report. Never close a finding silently.
 
