@@ -12,6 +12,15 @@ _Avoid_: backlog manager, backlog backend, issue host
 A single tracked unit of work inside an **Issue tracker**: a bug, task, spec, or slice produced by `to-tickets`.
 _Avoid_: ticket (use only when quoting external systems that call them tickets, or for a **Decision ticket**, see below)
 
+**Omission**:
+A contract-level behaviour the written design or a ticket required and the finished code does not have. `implement-review` records one in `.scratch/<feature>/review/omissions.md`.
+
+**Deviation**:
+A contract-level behaviour the written design required one way and the finished code does another. `implement-review` records one in `.scratch/<feature>/review/deviations.md`.
+
+**Addition**:
+A contract-level behaviour or detail the written design never decided and the finished code chose. `implement-review` records one in `.scratch/<feature>/review/additions.md`.
+
 **Decision ticket**:
 A `wayfinder` unit: a child **Issue** of a `wayfinder:map` holding a *question* whose resolution is a decision, not a slice of a build to execute. The **decision** qualifier is what keeps it distinct from an implementation ticket; `wayfinder` introduces the term, then uses "ticket".
 

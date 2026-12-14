@@ -1,0 +1,5 @@
+interface:
+  display_name: "Implement Review"
+  short_description: "Review a finished implementation against its written design"
+policy:
+  allow_implicit_invocation: false
