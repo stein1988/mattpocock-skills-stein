@@ -24,6 +24,8 @@ The feature's written design, spec and tickets must be findable, and the impleme
 
 Each finding is classified once, in the order omission, deviation, addition. Only contract-level differences count: observable behaviour, interfaces, data shapes, defaults, error handling, boundaries and performance limits. Private helpers, log wording and formatting stay out.
 
+When the design doc, the spec and the tickets disagree, the review reports the stale source and classifies the code against the source that owns the point: the design doc for technical decisions, the spec for scope and acceptance, the ticket for its unit's scope. A design that contradicts itself goes to you before anything is classified.
+
 ## The decision and the write-back
 
 Every finding gets one decision:

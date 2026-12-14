@@ -26,6 +26,10 @@ Resolve the feature from what the user passes: a spec path, a ticket, a branch, 
 
 The base commit is the merge-base between the branch under review and the branch it will merge into. When the implementation spans several repositories, collect the base and the diff in each of them.
 
+## Conflicting sources
+
+The design doc, the spec and the tickets sometimes disagree, and the design doc sometimes contradicts itself. The design doc owns technical decisions, the spec owns scope and acceptance, and the tickets own each unit's scope, so the source that owns the point wins. Report the other source as stale. A ticket that still states an older requirement does not override the design doc or the spec. When the design doc contradicts itself, or the owning source is not clear, put the conflict to the user before classifying, and do not pick a side silently.
+
 ## Discovery
 
 Work the design as a checklist, not as background reading.
